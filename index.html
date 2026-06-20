@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task · Iori Andrea × JetHR</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#18180f;
+  --white:#ffffff;
+  --bg:#f6f5f0;
+  --surface:#ffffff;
+  --border:#e6e4db;
+  --text:#18180f;
+  --muted:#6b6960;
+  --hint:#b0ada4;
+  --green:#1a5c42;
+  --green-mid:#2d7a58;
+  --green-light:#edf7f1;
+  --green-border:#b6ddc8;
+  --red:#8b2020;
+  --red-light:#fdf0f0;
+  --red-border:#f0bfbf;
+  --radius:16px;
+  --radius-sm:10px;
+  --radius-xs:6px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.6}
+
+/* ── TOPNAV ── */
+.topnav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:54px}
+.brand{font-size:13px;font-weight:600;color:var(--black);display:flex;align-items:center;gap:8px}
+.brand-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.brand-sub{font-weight:400;color:var(--hint);font-size:13px}
+
+/* ── HERO ── */
+.hero{background:var(--black);padding:5rem 2.5rem 4rem}
+.hero-inner{max-width:900px;margin:0 auto}
+.hero-eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1.5rem}
+.hero-name{font-size:64px;font-weight:600;letter-spacing:-.045em;line-height:.95;color:#fff;margin-bottom:1.75rem}
+.hero-tagline{font-size:16px;color:rgba(255,255,255,.4);line-height:1.7;max-width:480px;margin-bottom:2.5rem;font-weight:400}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-chip{font-size:12px;color:rgba(255,255,255,.45);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:6px 14px;display:flex;align-items:center;gap:6px}
+.hero-chip strong{color:rgba(255,255,255,.7);font-weight:500}
+
+/* ── TAB BAR ── */
+.tabbar{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:54px;z-index:99;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar-inner{display:flex;max-width:900px;margin:0 auto;padding:0 2.5rem}
+.tab{padding:1.1rem 1.5rem 1.1rem 0;font-size:13px;font-weight:500;color:var(--hint);cursor:pointer;border:none;background:none;border-bottom:2.5px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;margin-right:.25rem}
+.tab:hover{color:var(--muted)}
+.tab.active{color:var(--black);border-bottom-color:var(--black)}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block}
+.page-inner{max-width:900px;margin:0 auto;padding:4rem 2.5rem 7rem}
+
+/* ── SCENARIO HEADER ── */
+.sc-head{margin-bottom:3.5rem}
+.sc-eyebrow{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--hint);margin-bottom:.75rem}
+.sc-title{font-size:32px;font-weight:600;letter-spacing:-.035em;color:var(--black);line-height:1.1;margin-bottom:.75rem}
+.sc-desc{font-size:15px;color:var(--muted);max-width:520px;line-height:1.75}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem}
+.card-eyebrow{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--hint);margin-bottom:1.25rem}
+.card h3{font-size:17px;font-weight:600;color:var(--black);margin-bottom:.85rem;letter-spacing:-.02em;line-height:1.3}
+.card p{font-size:14px;color:var(--muted);line-height:1.75}
+
+/* ── EMAIL ── */
+.email{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:1.5rem}
+.email-chrome{background:#eeece6;border-bottom:1px solid var(--border);padding:.7rem 1rem;display:flex;gap:6px}
+.email-chrome i{width:11px;height:11px;border-radius:50%}
+.dot-r{background:#ff5f57}.dot-y{background:#febc2e}.dot-g{background:#28c840}
+.email-meta{padding:1.1rem 1.75rem;border-bottom:1px solid var(--border)}
+.email-row{display:flex;gap:.75rem;padding:4px 0;font-size:13px}
+.email-row .el{color:var(--hint);width:62px;flex-shrink:0}
+.email-row .ev{color:var(--black);font-weight:500}
+.email-body{padding:1.75rem;font-size:14px;color:#252520;line-height:2;white-space:pre-wrap}
+.email-body b{font-weight:600;color:var(--black)}
+
+/* ── ACTION BLOCKS ── */
+.action-blocks{display:flex;flex-direction:column}
+.action-block{display:flex;gap:1.25rem;padding:1.25rem 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.action-block:last-child{border-bottom:none;padding-bottom:0}
+.action-num{width:30px;height:30px;border-radius:50%;background:var(--black);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.action-title{font-size:14px;font-weight:600;color:var(--black);margin-bottom:5px;letter-spacing:-.01em}
+.action-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ── TAGS ── */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:11px;font-weight:500;padding:5px 12px;border-radius:20px;display:inline-block}
+.tag-gray{background:var(--white);color:var(--black);border:1px solid var(--border)}
+.tag-green{background:var(--green-light);color:var(--green);border:1px solid var(--green-border)}
+
+/* ── SECTION SEPARATOR ── */
+.sep{display:flex;align-items:center;gap:1rem;margin:2.5rem 0 1.5rem}
+.sep span{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--hint);white-space:nowrap}
+.sep::before,.sep::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── EXEC SUMMARY ── */
+.exec{background:var(--black);border-radius:var(--radius);padding:2.5rem;margin-bottom:1.5rem;display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;gap:2rem;align-items:start}
+.exec-divider{background:rgba(255,255,255,.1);align-self:stretch}
+.exec-label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.6rem}
+.exec-text{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7}
+.exec-text strong{color:#fff}
+
+/* ── PRD ── */
+.prd-row{display:grid;grid-template-columns:150px 1fr;gap:2rem;padding:1.25rem 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.prd-row:last-child{border-bottom:none;padding-bottom:0}
+.prd-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--hint);padding-top:3px;line-height:1.5}
+.prd-value{font-size:14px;color:var(--muted);line-height:1.75}
+.prd-item{font-size:13px;color:var(--muted);line-height:1.65;padding:4px 0 4px 14px;border-left:2px solid var(--border);margin:4px 0}
+.prd-item.out{opacity:.4}
+.prd-scope-label{font-size:11px;font-weight:600;color:var(--black);margin:10px 0 6px;display:block}
+.prd-metric{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.prd-metric:last-child{border-bottom:none}
+.prd-metric-val{font-size:20px;font-weight:600;color:var(--black);min-width:52px;letter-spacing:-.02em}
+.prd-go{font-size:13px;color:var(--green);background:var(--green-light);border:1px solid var(--green-border);border-radius:var(--radius-sm);padding:.85rem 1.1rem;margin-bottom:8px;line-height:1.65}
+.prd-nogo{font-size:13px;color:var(--red);background:var(--red-light);border:1px solid var(--red-border);border-radius:var(--radius-sm);padding:.85rem 1.1rem;line-height:1.65}
+
+/* ── KPI GRID ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:2rem}
+.kpi{background:var(--bg);border-radius:var(--radius-sm);padding:1.25rem 1rem;text-align:center}
+.kpi-val{font-size:22px;font-weight:600;color:var(--black);letter-spacing:-.025em;line-height:1.15}
+.kpi-val.g{color:var(--green)}
+.kpi-label{font-size:11px;color:var(--hint);margin-top:5px;line-height:1.4}
+
+/* ── METRICS TABLE ── */
+.metrics{width:100%;border-collapse:collapse}
+.metrics td{padding:11px 0;font-size:14px;border-bottom:1px solid var(--border)}
+.metrics tr:last-child td{border-bottom:none}
+.m-l{color:var(--muted)}
+.m-v{text-align:right;font-weight:500;color:var(--black)}
+.m-tot td{border-top:2px solid var(--black);padding-top:14px;font-weight:600;font-size:15px}
+.m-tot .m-v{color:var(--green)}
+
+/* ── REVENUE NOTES ── */
+.rev-note{background:var(--bg);border-radius:var(--radius-sm);padding:1.1rem 1.25rem;font-size:13px;color:var(--muted);line-height:1.7;margin-top:1rem}
+.rev-note strong{color:var(--black)}
+.rev-note strong.g{color:var(--green)}
+
+/* ── COMPARE ── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:1rem 0 .5rem}
+.col-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.85rem}
+.col-now{color:var(--hint)}
+.col-new{color:var(--green)}
+.c-row{font-size:13px;color:var(--muted);padding:4px 0;line-height:1.65}
+.c-row.plus{color:var(--green);font-weight:500}
+.c-row.dim{opacity:.3}
+
+/* ── VS CARDS ── */
+.vs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:.75rem}
+.vs-card{background:var(--bg);border-radius:var(--radius-sm);padding:1.1rem}
+.vs-name{font-size:12px;font-weight:600;color:var(--black);margin-bottom:5px}
+.vs-body{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* ── QUOTE ── */
+.quote{border-left:3px solid var(--black);padding:1rem 1.25rem;font-size:14px;color:var(--muted);font-style:italic;line-height:1.75;margin-top:1.5rem;background:var(--bg);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+
+/* ── CALLOUT ── */
+.callout{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.25rem;font-size:13px;color:var(--muted);line-height:1.7;margin-top:1.25rem}
+.callout strong{color:var(--black)}
+
+/* ── DIVIDER ── */
+.div{height:1px;background:var(--border);margin:1.75rem 0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:680px){
+  .topnav{padding:0 1.25rem}
+  .brand-sub{display:none}
+  .hero{padding:3.5rem 1.25rem 3rem}
+  .hero-name{font-size:42px}
+  .hero-tagline{font-size:14px}
+  .tabbar-inner{padding:0 1.25rem}
+  .page-inner{padding:2.5rem 1.25rem 5rem}
+  .sc-title{font-size:24px}
+  .exec{grid-template-columns:1fr;gap:1.5rem}
+  .exec-divider{height:1px;width:100%}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .compare-grid{grid-template-columns:1fr}
+  .vs-grid{grid-template-columns:1fr 1fr}
+  .prd-row{grid-template-columns:1fr;gap:.4rem}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">
+    <div class="brand-dot"></div>
+    Jet HR <span class="brand-sub">/ Task Onboarding &amp; CS</span>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Task · Onboarding &amp; Customer Success</div>
+    <div class="hero-name">Iori<br>Andrea</div>
+    <div class="hero-tagline">10 anni in SaaS B2B, sempre dalla parte del cliente. Ho costruito processi da zero e gestito portafogli enterprise. Adesso voglio tornare a fare le cose, non solo orchestrarle.</div>
+    <div class="hero-meta">
+      <div class="hero-chip">📍 <strong>Milano / Hybrid</strong></div>
+      <div class="hero-chip">📧 <strong>ioriandrea7@gmail.com</strong></div>
+      <div class="hero-chip">💼 <strong>Customer Success · Onboarding · Product Adoption</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab active" onclick="show('s1',this)">🔥 Scenario 1 · Cliente insoddisfatto</button>
+    <button class="tab" onclick="show('s2',this)">💸 Scenario 2 · Proposta upsell</button>
+    <button class="tab" onclick="show('s3',this)">🛡️ Scenario 3 · Business case</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     S1 — CLIENTE INSODDISFATTO
+════════════════════════════════════════ -->
+<div id="s1" class="page active">
+<div class="page-inner">
+  <div class="sc-head">
+    <div class="sc-eyebrow">Scenario 1 di 3</div>
+    <div class="sc-title">🔥 Risposta al cliente insoddisfatto</div>
+    <div class="sc-desc">Giovanni, CEO di XYZ Srl, scrive dopo il primo mese: onboarding incompleto su ferie e note spese, e nessuna risposta a un ticket aperto due giorni prima.</div>
+  </div>
+
+  <div class="email">
+    <div class="email-chrome"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></div>
+    <div class="email-meta">
+      <div class="email-row"><span class="el">A</span><span class="ev">giovanni@xyzsrl.it</span></div>
+      <div class="email-row"><span class="el">Da</span><span class="ev">andrea@jethr.com</span></div>
+      <div class="email-row"><span class="el">Oggetto</span><span class="ev">Re: Esperienza onboarding · XYZ Srl</span></div>
+    </div>
+    <div class="email-body">Ciao Giovanni,
+
+capisco la frustrazione. Quello che hai vissuto non è in linea con quello che ci eravamo impegnati a garantirti, e me ne scuso.
+
+Mi assicuro in prima persona che tutto sia risolto.
+
+<b>Stato di avanzamento:</b>
+
+• Ferie e note spese: ho preso in carico personalmente la configurazione. Entro domani sarà tutto operativo, ti mando conferma appena fatto.
+• Il ticket sul contratto: l'ho recuperato ora. Risposta completa entro oggi pomeriggio.
+
+Mi confronto con il team per capire dove si è inceppato il processo. Non voglio che succeda di nuovo, né con te né con altri clienti.
+
+Ti propongo una call di 20 minuti nei prossimi giorni per chiudere formalmente l'onboarding insieme e assicurarmi che tu abbia tutto quello che ti serve.
+
+A presto,
+Andrea</div>
+  </div>
+
+  <div class="card">
+    <div class="card-eyebrow">Cosa faccio in parallelo</div>
+    <div class="callout" style="margin-top:0;margin-bottom:1.5rem"><strong>Nota di contesto.</strong> Con 1.000 clienti attivi, Giovanni non è l'unico caso critico aperto in questo momento. Le azioni sotto sono pensate per essere veloci, tracciabili e replicabili, non per un singolo account.</div>
+    <div class="action-blocks">
+      <div class="action-block">
+        <div class="action-num">1</div>
+        <div>
+          <div class="action-title">Apro il CRM e guardo lo storico</div>
+          <div class="action-desc">Verifico i ticket degli ultimi 30 giorni su Giovanni: quando è arrivato, chi l'ha preso in carico, perché non ha ricevuto risposta. Capisco i fatti prima di fare ipotesi.</div>
+        </div>
+      </div>
+      <div class="action-block">
+        <div class="action-num">2</div>
+        <div>
+          <div class="action-title">Cerco il pattern</div>
+          <div class="action-desc">Guardo gli account in onboarding attivi: quanti hanno attività aperte oltre la deadline concordata? Se Giovanni non è un caso isolato, la conversazione con il team cambia completamente.</div>
+        </div>
+      </div>
+      <div class="action-block">
+        <div class="action-num">3</div>
+        <div>
+          <div class="action-title">DRI su ogni attività aperta</div>
+          <div class="action-desc">Ogni task aperta sull'account di Giovanni ha un nome e una scadenza. Non "il team si occupa": una persona specifica con una data precisa. Lo traccio io finché non è chiuso.</div>
+        </div>
+      </div>
+      <div class="action-block">
+        <div class="action-num">4</div>
+        <div>
+          <div class="action-title">Fix del processo, subito</div>
+          <div class="action-desc">Prima che la giornata finisca, mi siedo con chi gestisce l'onboarding e capiamo dov'è il buco. Non serve una retrospettiva formale: 20 minuti, causa radice, azione correttiva sugli account attivi.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     S2 — PROPOSTA UPSELL
+════════════════════════════════════════ -->
+<div id="s2" class="page">
+<div class="page-inner">
+  <div class="sc-head">
+    <div class="sc-eyebrow">Scenario 2 di 3</div>
+    <div class="sc-title">💸 Proposta di upsell</div>
+    <div class="sc-desc">XYZ Srl è su piano Essential. JetHR ha rilasciato il modulo Gestione Note Spese con OCR integrato via app mobile, disponibile dal piano Standard in su.</div>
+  </div>
+
+  <div class="email">
+    <div class="email-chrome"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></div>
+    <div class="email-meta">
+      <div class="email-row"><span class="el">A</span><span class="ev">giovanni@xyzsrl.it</span></div>
+      <div class="email-row"><span class="el">Da</span><span class="ev">andrea@jethr.com</span></div>
+      <div class="email-row"><span class="el">Oggetto</span><span class="ev">Il passo successivo naturale per XYZ Srl</span></div>
+    </div>
+    <div class="email-body">Ciao Giovanni,
+
+ora che payroll, cedolini e gestione ferie sono operativi, volevo condividere con te il passo successivo naturale: il modulo Gestione Note Spese.
+
+Direttamente da app mobile, riconosce in automatico gli scontrini via OCR. Il tuo team fotografa la ricevuta, il sistema legge importo, data e categoria, e la nota spese è già pronta per l'approvazione. Niente più fogli Excel a fine mese. Il rimborso confluisce direttamente nel cedolino.
+
+Ti propongo 20 minuti questa settimana per mostrartelo in pratica. Sei disponibile giovedì o venerdì?
+
+A presto,
+Andrea</div>
+  </div>
+
+  <div class="card">
+    <div class="card-eyebrow">Come estenderei il lancio a tutti i clienti</div>
+    <div class="action-blocks">
+      <div class="action-block">
+        <div class="action-num">1</div>
+        <div>
+          <div class="action-title">Segmentazione</div>
+          <div class="action-desc">Parto dai clienti su piano Essential con profilo ad alto utilizzo di note spese: team commerciali, trasferte frequenti, settori con molte spese variabili. Sono il target naturale dell'upgrade a Standard. Il timing con Giovanni non è casuale: il momento in cui un cliente vede che mantieni la parola è quello in cui è più disposto ad ascoltarti.</div>
+        </div>
+      </div>
+      <div class="action-block">
+        <div class="action-num">2</div>
+        <div>
+          <div class="action-title">Comunicazione</div>
+          <div class="action-desc">Email campaign per il lancio generale + contatto proattivo del CSM sui top account, con una mail personalizzata come quella di Giovanni. Il punto di leva è sempre il pain concreto: Excel a fine mese, rimborsi in ritardo, errori manuali.</div>
+        </div>
+      </div>
+      <div class="action-block">
+        <div class="action-num">3</div>
+        <div>
+          <div class="action-title">Attivazione</div>
+          <div class="action-desc">Demo breve, onboarding guidato, follow-up a 7 giorni per verificare che la feature sia effettivamente usata, non solo attivata. L'adozione reale è l'unica metrica che conta.</div>
+        </div>
+      </div>
+      <div class="action-block">
+        <div class="action-num">4</div>
+        <div>
+          <div class="action-title">Metriche</div>
+          <div class="tags">
+            <span class="tag tag-gray">Upgrade rate Essential → Standard</span>
+            <span class="tag tag-gray">Feature activation rate (7gg)</span>
+            <span class="tag tag-gray">NPS post-attivazione</span>
+            <span class="tag tag-gray">Riduzione ticket note spese manuali</span>
+          </div>
+        </div>
+      </div>
+      <div class="action-block">
+        <div class="action-num">5</div>
+        <div>
+          <div class="action-title">Feedback loop al team Product</div>
+          <div class="action-desc">Dati di adozione e feedback qualitativi dei primi clienti tornano al Product entro 30 giorni. Non come report: come input strutturato per iterare sulla feature e affinare il pitch per i clienti successivi.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     S3 — BUSINESS CASE
+════════════════════════════════════════ -->
+<div id="s3" class="page">
+<div class="page-inner">
+  <div class="sc-head">
+    <div class="sc-eyebrow">Scenario 3 di 3</div>
+    <div class="sc-title">🛡️ Business case · Modulo Salute &amp; Sicurezza</div>
+    <div class="sc-desc">JetHR ha già un modulo Scadenze e Sicurezza: traccia i corsi, prenota le visite mediche, archivia gli attestati. Manca il DVR. Questo è il business case per chiudere quel loop.</div>
+  </div>
+
+  <div class="exec">
+    <div>
+      <div class="exec-label">Problema</div>
+      <div class="exec-text">JetHR traccia già scadenze, prenota corsi e visite, archivia attestati. Ma il DVR, l'obbligo legale più rilevante del D.Lgs. 81/2008, non esiste ancora. Il loop è aperto.</div>
+    </div>
+    <div class="exec-divider"></div>
+    <div>
+      <div class="exec-label">Soluzione</div>
+      <div class="exec-text">Completare il modulo Scadenze e Sicurezza esistente con DVR guidato e supporto RSPP tramite partner certificato. La piattaforma ha già i dati HR: bastano i documenti mancanti.</div>
+    </div>
+    <div class="exec-divider"></div>
+    <div>
+      <div class="exec-label">Raccomandazione</div>
+      <div class="exec-text"><strong>Go sul pilot.</strong> 60 giorni, €8–12K di costo interno, potenziale €130K anno 1. Rischio contenuto, apprendimento garantito.</div>
+    </div>
+  </div>
+
+  <div class="sep"><span>Differenziazione dal mercato</span></div>
+
+  <div class="card">
+    <div class="card-eyebrow">Perché JetHR vince su questo</div>
+    <div class="vs-grid">
+      <div class="vs-card">
+        <div class="vs-name">Consulente H&S esterno</div>
+        <div class="vs-body">Costoso (€1.500–3.000/anno), disconnesso dai dati HR, nessuna integrazione con payroll. Il CEO deve gestire un fornitore in più. Scadenze dimenticate, documentazione sparsa.</div>
+      </div>
+      <div class="vs-card">
+        <div class="vs-name">Software H&S dedicato</div>
+        <div class="vs-body">Onboarding separato, dati da importare manualmente, nessuna visibilità sui cedolini o sui contratti. Un altro strumento da imparare, un altro costo da giustificare.</div>
+      </div>
+      <div class="vs-card">
+        <div class="vs-name" style="color:var(--green)">JetHR con DVR</div>
+        <div class="vs-body">I dati ci sono già: dipendenti, mansioni, contratti, visite, corsi. Il DVR diventa il documento che formalizza quello che la piattaforma traccia già. Un'unica piattaforma, zero vendor aggiuntivi.</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:1.25rem">
+      <strong>Il vantaggio strutturale.</strong> JetHR ha già il modulo Scadenze e Sicurezza: traccia le scadenze dei corsi, prenota le visite mediche, archivia gli attestati. Nessun competitor parte da questa posizione. Il DVR non è un nuovo prodotto: è il tassello che chiude un loop già aperto.
+    </div>
+  </div>
+
+  <div class="sep"><span>Product requirement document</span></div>
+
+  <div class="card">
+    <div class="card-eyebrow">PRD · Pilot</div>
+    <div>
+      <div class="prd-row">
+        <div class="prd-label">Problem statement</div>
+        <div class="prd-value">JetHR traccia già scadenze dei corsi, prenota visite mediche e archivia attestati. Ma il DVR, il documento che per legge deve stare alla base di tutto (D.Lgs. 81/2008), non esiste ancora in piattaforma. Le PMI lo gestiscono con consulenti esterni costosi e disconnessi dai dati HR che JetHR già possiede.</div>
+      </div>
+      <div class="prd-row">
+        <div class="prd-label">Solution</div>
+        <div class="prd-value">Aggiungere al modulo Scadenze e Sicurezza esistente: DVR guidato per mansione tramite partner certificato, supporto alla nomina RSPP/RLS, consulenza on-demand. Corsi e visite JetHR li gestisce già: manca solo il documento che li giustifica legalmente.</div>
+      </div>
+      <div class="prd-row">
+        <div class="prd-label">Target user</div>
+        <div class="prd-value">CEO o office manager di PMI con 5–50 dipendenti, settori ad alto rischio (ristorazione, hospitality, manifattura). Non ha un RSPP interno, gestisce la compliance in modo reattivo e spesso in ritardo.</div>
+      </div>
+      <div class="prd-row">
+        <div class="prd-label">Jobs to be done</div>
+        <div class="prd-value">
+          <div class="prd-item">Voglio sapere che la mia azienda è in regola, senza doverci pensare ogni giorno.</div>
+          <div class="prd-item">Voglio evitare sanzioni senza gestire un consulente esterno separato.</div>
+          <div class="prd-item">Voglio che ogni nuovo dipendente riceva automaticamente la formazione obbligatoria per il suo ruolo.</div>
+        </div>
+      </div>
+      <div class="prd-row">
+        <div class="prd-label">MVP scope</div>
+        <div class="prd-value">
+          <span class="prd-scope-label">Dentro</span>
+          <div class="prd-item">DVR guidato per tipologia aziendale</div>
+          <div class="prd-item">Prenotazione visite mediche tramite partner</div>
+          <div class="prd-item">Corsi e-learning obbligatori con attestati in piattaforma</div>
+          <div class="prd-item">Alert automatici pre-scadenza</div>
+          <span class="prd-scope-label">Fuori dall'MVP</span>
+          <div class="prd-item out">Integrazione automatica mansione → corso (il modulo esistente lo gestisce già parzialmente)</div>
+          <div class="prd-item out">Dashboard compliance real-time (post-pilot)</div>
+          <div class="prd-item out">Nomina RSPP interno con piena responsabilità legale (complessità, fase 2)</div>
+        </div>
+      </div>
+      <div class="prd-row">
+        <div class="prd-label">Success metrics</div>
+        <div class="prd-value">
+          <div class="prd-metric"><span class="prd-metric-val">20+</span>clienti attivati entro 45 giorni dal lancio pilot</div>
+          <div class="prd-metric"><span class="prd-metric-val">&gt;40</span>NPS post-attivazione a 30 giorni</div>
+          <div class="prd-metric"><span class="prd-metric-val">&gt;25%</span>tasso di risposta al form di ingaggio</div>
+        </div>
+      </div>
+      <div class="prd-row">
+        <div class="prd-label">Go / No Go</div>
+        <div class="prd-value">
+          <div class="prd-go">Go se: 20+ clienti attivati, NPS &gt;40, nessun problema legale con il partner entro 60 giorni.</div>
+          <div class="prd-nogo">No Go se: risposta form &lt;10%, feedback ricorrente "ho già un consulente", margini erosi dalla gestione manuale.</div>
+        </div>
+      </div>
+      <div class="prd-row">
+        <div class="prd-label">Open questions</div>
+        <div class="prd-value">
+          <div class="prd-item">Chi è legalmente responsabile se il DVR prodotto dal partner risulta non conforme? Serve un accordo di liability chiaro prima di lanciare.</div>
+          <div class="prd-item">Il modulo Safety va posizionato come upgrade del piano Advanced o come add-on separato? Impatta il pricing e la percezione di valore.</div>
+          <div class="prd-item">Quanto tempo richiede al cliente compilare il DVR guidato? Se supera i 20 minuti, il drop-off nel pilot sarà alto.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>Flusso operativo del pilot</span></div>
+
+  <div class="card">
+    <div class="card-eyebrow">60 giorni · approccio low-code · eseguibile da 1 CSM</div>
+    <div class="tags" style="margin-bottom:1.5rem">
+      <span class="tag tag-gray">Notion · tracking</span>
+      <span class="tag tag-gray">Typeform · qualifica</span>
+      <span class="tag tag-gray">Email CSM · ingaggio</span>
+      <span class="tag tag-gray">Partner esterno · erogazione</span>
+      <span class="tag tag-gray">Google Sheets · reportistica</span>
+      <span class="tag tag-green">zero dev richiesto</span>
+    </div>
+    <div class="action-blocks">
+      <div class="action-block">
+        <div class="action-num">1</div>
+        <div>
+          <div class="action-title">Segmentazione · settimana 1</div>
+          <div class="action-desc">Il target è già filtrato: clienti che usano il modulo Scadenze e Sicurezza esistente, con corsi e visite attivi ma senza DVR caricato. Sono quelli con il bisogno più urgente e il percepito di valore più alto. Dal CRM è un filtro, non un'analisi: stima 200–300 aziende.</div>
+        </div>
+      </div>
+      <div class="action-block">
+        <div class="action-num">2</div>
+        <div>
+          <div class="action-title">Ingaggio · settimana 2–3</div>
+          <div class="action-desc">Email personalizzata dal CSM. Oggetto: "Sei in regola con il D.Lgs. 81/2008?". CTA: form Typeform con 3 domande (n° dipendenti, RSPP nominato, DVR aggiornato). Chi risponde "no" alle ultime due è il lead più caldo.</div>
+        </div>
+      </div>
+      <div class="action-block">
+        <div class="action-num">3</div>
+        <div>
+          <div class="action-title">Qualifica · settimana 3–4</div>
+          <div class="action-desc">Call di 20 min con il CSM: presentazione modulo, raccolta priorità (DVR? Visite? RSPP?), proposta early adopter con condizioni vantaggiose. Niente deck elaborati. Conversazione diretta, proposta chiara.</div>
+        </div>
+      </div>
+      <div class="action-block">
+        <div class="action-num">4</div>
+        <div>
+          <div class="action-title">Erogazione tramite partner · settimana 4–8</div>
+          <div class="action-desc">DVR via questionario guidato, il partner elabora e restituisce il documento. Visite mediche via calendario integrato. Corsi e-learning con attestati archiviati in JetHR. Nomina RSPP documentata in piattaforma.</div>
+        </div>
+      </div>
+      <div class="action-block">
+        <div class="action-num">5</div>
+        <div>
+          <div class="action-title">Tracking continuativo</div>
+          <div class="action-desc">Notion board per ogni cliente pilot: stato DVR, % visite, % corsi completati, NPS a 30gg. Weekly review con dati aggregati e feedback qualitativi da portare al Product. Il pilot finisce con un documento di 2 pagine: go/no-go + cosa cambia se si scala.</div>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Nota operativa.</strong> Questo pilot non richiede dev, non richiede un team dedicato e non blocca nessun'altra priorità. Lo eseguo io, con gli strumenti già in uso. Se i numeri reggono, abbiamo la validazione per chiedere risorse. Se non reggono, abbiamo perso 60 giorni di un CSM al 20%, e abbiamo imparato qualcosa di preciso.
+    </div>
+  </div>
+
+  <div class="sep"><span>Video · Scenario 3</span></div>
+
+  <div class="card">
+    <div class="card-eyebrow">Loom · Walkthrough Scenario 3</div>
+    <div style="position:relative;padding-bottom:56.25%;height:0;border-radius:var(--radius-sm);overflow:hidden;margin-top:.5rem">
+      <iframe src="https://www.loom.com/embed/8d0a701490264f99adec2103aab65c58" frameborder="0" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%"></iframe>
+    </div>
+  </div>
+
+  <div class="sep"><span>Stima economica</span></div>
+
+  <div class="card">
+    <div class="card-eyebrow">Potenziale dei ricavi</div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-val">~30</div><div class="kpi-label">clienti paganti nel pilot</div></div>
+      <div class="kpi"><div class="kpi-val g">€130K</div><div class="kpi-label">stima anno 1 upside</div></div>
+      <div class="kpi"><div class="kpi-val g">€396K</div><div class="kpi-label">ARR potenziale anno 2</div></div>
+      <div class="kpi"><div class="kpi-val">~50%</div><div class="kpi-label">margine netto JetHR</div></div>
+    </div>
+    <table class="metrics">
+      <tr><td class="m-l">Clienti target (settori a rischio, +5 dip.)</td><td class="m-v">~300</td></tr>
+      <tr><td class="m-l">Tasso risposta form Typeform</td><td class="m-v">35% → 105</td></tr>
+      <tr><td class="m-l">Conversion rate interesse → acquisto</td><td class="m-v">30% → ~30</td></tr>
+      <tr><td class="m-l">Canone modulo Safety / mese / azienda</td><td class="m-v">€80–150</td></tr>
+      <tr><td class="m-l">Revenue ricorrente anno 1 (ARR)</td><td class="m-v">€29K–54K</td></tr>
+      <tr><td class="m-l">Servizi one-shot (DVR €800, RSPP €1.200/anno)</td><td class="m-v">€50K–80K</td></tr>
+      <tr class="m-tot"><td class="m-l">Totale stimato anno 1</td><td class="m-v">€80K–130K</td></tr>
+    </table>
+    <div class="rev-note"><strong>Costo del pilot:</strong> 1 CSM al 20% per 60 giorni + coordinamento partner. Stima €8K–12K. Break-even entro il primo trimestre con 30 clienti paganti.</div>
+    <div class="rev-note"><strong>Scenario scala anno 2:</strong> 20% di penetrazione su 1.500 clienti → 300 × €110/mese = <strong class="g">€396K ARR</strong>. Revenue share 50% al partner; margini JetHR crescono con l'automazione.</div>
+  </div>
+
+</div>
+</div>
+
+
+<script>
+function show(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
